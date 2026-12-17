@@ -1,7 +1,7 @@
 /**
   * @name Winbuttons
   * @author cutekita
-  * @version 3.1.4
+  * @version 3.2.0
   * @description Seamlessly merges the window buttons into the channel header
   * @website https://github.com/cutekita/snippets
 */
@@ -13,14 +13,14 @@
 
 /* -- Frame Buttons -- */
 
-.base__5e434 {
+.base_pog62O {
   --custom-app-top-bar-height: 0;
 }
 
 /*Equal gap and size for frame and header buttons*/
-.trailing_c38106 {
+.trailing_3zSH5d {
   gap: var(--wb-button-gap, 12px);
-  &>*:not(.winButtons_c38106) {
+  &>*:not(.winButtons_3zSH5d) {
     width: 32px !important;
     height: 32px;
     justify-items: center;
@@ -33,22 +33,22 @@
 }
 
 /*Resize window buttons and remove gap*/
-.winButtons_c38106 {
+.winButtons_3zSH5d {
   gap: 0;
 }
-.winButton_c38106 {
+.winButton_3zSH5d {
   width: var(--wb-windowbutton-width, 48px); 
   height: var(--custom-channel-header-height, 48px);
 }
 
 /*Resize and reposition divider*/
-.winButtonsWithDivider_c38106:before {
+.winButtonsWithDivider_3zSH5d:before {
   height: calc(var(--custom-channel-header-height) - var(--wb-divider-height, 18px));
   margin-inline: 6px 0;
 }
 
 /*Second window buttons when settings are open*/
-.systemBar_c38106.systemBar_c38106 {
+.systemBar_3zSH5d.systemBar_3zSH5d {
   top: 0;
   z-index: 1003;
 }
@@ -56,13 +56,13 @@
 /* -- Header Buttons -- */
 
 /*Vertically align header buttons to channel header*/
-.bar_c38106 {
+.bar_3zSH5d {
   top: calc(var(--custom-channel-header-height, 48px) / 2);
   z-index: 3;
 }
 
 /*Distance channel header buttons to not overlap with window buttons*/
-.toolbar__9293f /*Chat*/
+.toolbar_ybUK7Z /*Chat*/
 ,.alignedRightContent__80679 /*Shop Page*/
 ,.headerBarInner__1a9ce.headerBarInner__1a9ce
 {
@@ -70,23 +70,23 @@
   padding-right: 0;
   gap: var(--wb-button-gap, 12px);
 }
-.navBar__131a1>.upperContainer__9293f>.children__9293f /*Nitro Page*/ {
+.title_z_gUBg>.upperContainer_ybUK7Z>.children_ybUK7Z /*Nitro Page*/ {
   margin-right: calc(var(--wb-trailing-button-width) - 16px);
 }
 
 /*Server Title*/
-.title_c38106 {
+.title_3zSH5d {
   display: none;
 }
 
 /* -- Window Dragging -- */
 
 /*Realign chat header text and enable drag*/
-.children__9293f {
+.children_ybUK7Z {
   app-region: drag;
   padding: 9px 0 8px 16px;
   margin: -8px 0 -8px -16px;
-  &>.iconWrapper__9293f>.icon__9293f {
+  &>.iconWrapper_ybUK7Z>.icon_ybUK7Z {
     -webkit-app-region: drag;
   }
 }
@@ -124,48 +124,43 @@
 /* -- Additional Fixes -- */
 
 /*Channels & Roles and Members pages*/
-.innerHeader__0b563, .header_c791b2>.upperContainer__9293f>.children__9293f {
+.innerHeader__0b563, .header_c791b2>.upperContainer_ybUK7Z>.children_ybUK7Z {
   margin-right: var(--wb-trailing-button-width);
 }
 
 .navBarContent__131a1 /*Nitro page gifting*/
-,.container__9293f /*General headers*/ {
+,.container_ybUK7Z /*General headers*/ {
   padding-right: 0;
 }
 
 /*Toggle for back forwards buttons*/
-.guilds__5e434 {
+.guilds_pog62O {
   margin-top: calc(12px + 32px * var(--wb-backforward-toggle, 0));
 }
-.leading_c38106 {
-  visibility: hidden;
+.leading_3zSH5d {
+  visibility: var(--wb-backward-toggle, hidden);
 }
 
-/*Remove rounding and 1 pixel top borders*/
-.sidebarListRounded__5e434 {
-  border-radius: 0;
-  border-top: none;
-}
-.page__5e434>* /*General*/
-,.container__9293f /*General headers*/
+.page_pog62O>* /*General*/
+,.container_ybUK7Z /*General headers*/
 ,.chat_f75fb0 /*Chat related headers*/
 ,.homeWrapper__0920e /*Nitro*/ {
   border-top: none !important;
 }
 
 /*Fix header overlaying frame buttons*/
-.title_f75fb0 {
+.title_z_gUBg {
   z-index: 2;
 }
 
 /*Fix voice channel chat*/
-.container__01ae2>.container__9293f>.upperContainer__9293f>.children__9293f {
+.container__01ae2>.container_ybUK7Z>.upperContainer_ybUK7Z>.children_ybUK7Z {
   margin-right: calc(var(--wb-trailing-button-width) - 16px);
-  &>.channelIcon__9293f {
+  &>.channelIcon_ybUK7Z {
     display: none;
   }
 }
-.container__01ae2>.container__9293f>.upperContainer__9293f>.toolbar__9293f {
+.container__01ae2>.container_ybUK7Z>.upperContainer_ybUK7Z>.toolbar_ybUK7Z {
   order: -1;
   margin: 0;
   padding: 0;
@@ -175,10 +170,10 @@
 }
 
 /*Fix voice channel top control alignment*/
-.headerBar__49508>.upperContainer__9293f>.toolbar__9293f {
+.headerBar__49508>.upperContainer_ybUK7Z>.toolbar_ybUK7Z {
   height: 32px;
 }
-.fullScreen_cb9592 .toolbar__9293f, .sidebarOpen_cb9592 .toolbar__9293f
+.fullScreen_cb9592 .toolbar_ybUK7Z, .sidebarOpen_cb9592 .toolbar_ybUK7Z
 ,.headerWrapper_cb9592{
   margin-right: 0;
 }
@@ -188,6 +183,10 @@
 
 /*Offset the search popup to be centered below the search icon*/
 .layer__59d0d:has(>div>.container__16eb0) {
-    left: unset !important;
-    right: calc(var(--wb-trailing-button-width) - 61px);
+  left: unset !important;
+  right: calc(var(--wb-trailing-button-width) - 61px);
+}
+/*Input icon vertical alignment*/
+.clickable_fErCLM {
+  align-self: center;
 }
