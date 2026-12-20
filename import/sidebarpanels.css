@@ -1,0 +1,105 @@
+/**
+  * @name Thin Sidepanels
+  * @author cutekita
+  * @version 0.5.0
+  * @description Adapts the sidebar panels to look better when there is little space
+  * @website https://github.com/cutekita/snippets
+*/
+.panels_pog62O {
+  container-name: Panels;
+  container-type: inline-size;
+}
+
+@container Panels (width < 170px) {
+
+  /*Align Voice Buttons*/
+  .containerRtcOpened_g6VwXp {
+    justify-content: center;
+    padding: 0;
+
+    /*Hide the avatar*/
+    & .accountPopoutButtonWrapper_g6VwXp {
+      display: none;
+    }
+  }
+
+  .buttons_g6VwXp {
+    gap: var(--ts-panelbutton-gap, 4px);
+  }
+
+  .labelWrapper_4LJE6I /*Voice Connection Text*/
+  ,.voiceButtonsContainer_9U6LUN>.button_Y-8oZW:first-child /*Noise Suppression Button*/
+  ,.actionButtons_9U6LUN>button:last-of-type /*Activity*/
+  ,.actionButtons_9U6LUN>div:last-child /*Soundboard*/
+  ,.vc-text-base /*Spectator Text*/
+  ,.gameWrapper_8eCwJY /*Name of the streamed program*/ {
+    display: none;
+  }
+
+  /*Stack viewers and stop streaming button vertically*/
+  .vc-whos-watching-screenshare-panel {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  /*Automatically arrange spectators and make them scrollable*/
+  .vc-whos-watching-spectating-panel {
+    max-height: calc(var(--spectators-rows, 1) * (24px + 2 * var(--spectators-margin, 4px)));
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /*Spread them out a little*/
+  .vc-whos-watching-spectating-users {
+    margin: var(--ts-spectators-margin, 4px) auto;
+  }
+
+  /*Make the Stop Streaming button expand horizontally*/
+  .body_8eCwJY {
+    margin-top: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing) + 4px);
+
+    .button_Y-8oZW,
+    .actions_IZv9tE,
+    .panelButtonContainer_IZv9tE {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  /*Arrange Voice Chat users and make them scrollable*/
+  .scroller_7FtMGA {
+    display: flex;
+    flex-direction: row;
+    overflow: scroll hidden !important;
+    gap: var(--ts-voicechatusers-gap, 3px);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /*Space the ping and disconnect buttons out*/
+  .connection_9U6LUN {
+    justify-content: space-around;
+  }
+
+  /*Make the Ping and Disconnect buttons take up no more space than needed*/
+  .inner_9U6LUN {
+    flex: none;
+  }
+
+  .clickablePing_4LJE6I.clickablePing_4LJE6I {
+    margin: 0;
+  }
+
+  .voiceButtonsContainer_9U6LUN.voiceButtonsContainer_9U6LUN {
+    margin: 0;
+    padding: 0;
+  }
+}
