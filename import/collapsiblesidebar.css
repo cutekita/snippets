@@ -5,6 +5,7 @@
   * @description Collapses the sidebar when the window is too thin
   * @website https://github.com/cutekita/snippets
 */
+@import url('https://raw.githubusercontent.com/cutekita/snippets/main/import/sidebarpanels.css');
 
 @media (max-width: 1130px) {
 
