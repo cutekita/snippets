@@ -1,0 +1,227 @@
+/**
+  * @name Collapsible Sidebar
+  * @author cutekita
+  * @version 1.0.0
+  * @description Collapses the sidebar when the window is too thin
+  * @website https://github.com/cutekita/snippets
+*/
+
+@media (max-width: 1130px) {
+
+  /*Fix sidebar width to custom value until sidebar is hovered*/
+  .sidebarList_pog62O {
+    width: var(--cs-width-closed, 64px);
+    transition: width var(--cs-closing-duration, .6s) var(--cs-closing-delay, 3s) var(--cs-closing-timing, ease-out);
+    container-name: Sidebar;
+    
+    &:hover>.sidebarList_pog62O {
+      width: var(--cs-width-expanded, 260px);
+      transition: width var(--cs-opening-duration, .3s) var(--cs-opening-delay, .3s) var(--cs-opening-timing, ease-in)
+    }
+  }
+}
+
+/*Discord by default hides everything inside the Sidebar if it is <= 100px*/
+@container (max-width: 100px) {
+  .sidebarList_pog62O>* {
+    display: initial
+  }
+}
+
+/* -- Home Tab -- */
+
+@container Sidebar (width < 70px) {
+
+  /*Scrollbar be GONE*/
+  .scroller_Bce46W::-webkit-scrollbar {
+    width: 0;
+  }
+
+  /* -- Searchbar -- */
+  /*Make the button appear at the center*/
+  .searchBar_u88IQl {
+    padding: 0;
+    justify-self: center;
+
+    /*Properly size the button and make it behave */
+    &>.button_F7qvhY.button_F7qvhY {
+      min-width: 44px;
+      max-width: 44px;
+      min-height: 38px;
+      max-height: 38px;
+      background: none;
+      border: none;
+
+      &:hover {
+        background: var(--interactive-background-hover);
+      }
+
+      /*Make it look like a search icon*/
+      &>.buttonChildrenWrapper_F7qvhY.buttonChildrenWrapper_F7qvhY {
+        background: var(--icon-muted);
+        mask: url("data:image/svg+xml,%3Csvg class='icon_v966Ys visible_v966Ys' aria-label='Search' aria-hidden='false' role='img' xmlns='http://www.w3.org/2000/svg' width='24' height='20' fill='none' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' fill-rule='evenodd' d='M15.62 17.03a9 9 0 1 1 1.41-1.41l4.68 4.67a1 1 0 0 1-1.42 1.42l-4.67-4.68ZM17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z' clip-rule='evenodd' class=''/%3E%3C/svg%3E");
+        width: 20px;
+        height: 20px;
+        min-height: unset;
+        min-width: unset;
+
+        /*Hide everything else that used to be in it*/
+        &>.buttonChildren_F7qvhY {
+          display: none;
+        }
+      }
+    }
+  }
+
+  /* -- Home Tabs -- */
+
+  /*Properly size and position all the buttons of the home tabs*/
+  .friendsButtonContainer_u88IQl,
+  .friendsButtonContainer_u88IQl+div:not([class]),
+  .channel_zln_tS:not(.dm_zln_tS) {
+    width: 44px;
+    height: 44px;
+    margin: auto;
+
+    &>.channel_zln_tS, & {
+      margin: auto;
+
+      &>.interactive_zln_tS>.link_zln_tS {
+        padding-right: 8px;
+        justify-content: center;
+
+        &>.layout_TBNqol>.avatar_TBNqol {
+          margin: 0;
+        }
+
+        &>.layout_TBNqol>.content_TBNqol {
+          display: none;
+        }
+      }
+    }
+  }
+
+  /* -- DM List -- */
+
+  /*Fix all DM containers at 44px*/
+  .dm_zln_tS {
+    width: 44px;
+  }
+
+  /*Properly position the DM Header list header items*/
+  .sectionDivider_u88IQl {
+    width: 48px;
+  }
+  .privateChannelsHeaderContainer_Bce46W {
+    padding: 0;
+    justify-content: center;
+  }
+  .headerText_Bce46W {
+    display: none;
+  }
+  .moreButton_Bce46W {
+    opacity: 1;
+  }
+
+  /*Position, resize and add a backdrop to the pin and close buttons*/
+  .iconsContainer_zln_tS {
+    position: absolute;
+    right: -8px;
+    backdrop-filter: var(--cs-dmlisticon-backdrop, blur(8px));
+    border-radius: 50%;
+    padding: 0;
+  }
+  .favoriteIcon_zln_tS {
+    padding: 0;
+    margin: auto;
+  }
+  .closeButton_zln_tS {
+    margin: 0;
+    height: 16px;
+    width: 16px;
+    padding: 0;
+  }
+  .innerCloseButton_zln_tS.innerCloseButton_zln_tS {
+    padding: 0;
+  }
+
+  /*Remove fading effect*/
+  .link_zln_tS {
+    mask-image: none;
+  }
+
+  /* -- Servers -- */
+
+  .inviteButton_XH4OpX /*Invite Button*/
+  ,.headerChildren_XH4OpX /*Dropdown arrow*/
+  ,.name_XH4OpX /*Server Name*/
+  ,.name_TNyK-N /*Channel Text*/
+  ,.channelInfo_Wx6SnQ /*VC Timer*/
+  ,.children_TNyK-N /*Extra channel buttons*/
+  ,.name_yOdhm_ /*Category Text*/
+  ,.icons_YUoOxm /*VC User Icons*/
+  ,.container_kQORUk /*VC User Name*/
+  ,.linkBottom_TNyK-N /*VC Channel Status*/
+  ,.animatedContainer_XH4OpX /*Server Banner*/
+  ,.content_tqapBM>div:first-child /*Margin element for Server Banners*/
+    {
+    display: none;
+  }
+
+  /*Voice Chats*/
+  .list_YUoOxm {
+    padding: 0 0 0 24px;
+  }
+
+  /*Offset Voice Chat User and add an indicator*/
+  .content_YUoOxm {
+    justify-content: center;
+    margin-left: 6px;
+    display: flex;
+
+    &:before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 26px;
+      background: var(--spine-default);
+      position: absolute;
+      left: 0px;
+      border-radius: 8px;
+    }
+  }
+
+  /*Properly align the channel categories*/
+  .containerDefault_yOdhm_ {
+    padding-top: 8px;
+    margin-left: 8px;
+  }
+  .wrapper_yOdhm_ {
+    padding: 0;
+    justify-self: center;
+    width: fit-content;
+  }
+
+  /*Make the spine of forum channels and threads clickable*/
+  .container_reDhww {
+    height: 30px;
+    margin-left: 8px;
+  }
+
+  .container_reDhww>ul>.containerDefault_Wx6SnQ>.iconVisibility_Wx6SnQ {
+    margin: 0;
+    padding: 0;
+
+    &>.link_TNyK-N {
+      height: 20px;
+      width: 32px;
+      padding: 0;
+      margin-left: 8px;
+      justify-self: center;
+    }
+  }
+
+  .headerContent_XH4OpX {
+    justify-content: center;
+  }
+}
